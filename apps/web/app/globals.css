@@ -1,0 +1,10 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import '@ai-assistant/ui/src/styles/themes.css';
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--fg-primary);
+}
