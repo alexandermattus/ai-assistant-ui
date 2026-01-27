@@ -1,0 +1,64 @@
+/* Mono Theme (Default) - Ollama inspired */
+:root, [data-theme="mono"] {
+  --bg-primary: #FFFFFF;
+  --bg-secondary: #FAFAFA;
+  --bg-tertiary: #F5F5F5;
+  --bg-quaternary: #EBEBEB;
+  
+  --fg-primary: #1A1A1A;
+  --fg-secondary: #525252;
+  --fg-tertiary: #737373;
+  --fg-placeholder: #A3A3A3;
+  --fg-inverse: #FFFFFF;
+  
+  --border-subtle: #F0F0F0;
+  --border-default: #E5E5E5;
+  --border-strong: #D4D4D4;
+  
+  --interactive-default: #1A1A1A;
+  --interactive-hover: #333333;
+  --interactive-active: #000000;
+  --interactive-disabled: #E5E5E5;
+  
+  --success-fg: #059669;
+  --warning-fg: #D97706;
+  --error-fg: #DC2626;
+  --info-fg: #2563EB;
+  
+  --brand-primary: #072A49;
+}
+
+/* Dark Theme - Linear inspired */
+[data-theme="dark"] {
+  --bg-primary: #0A0A0A;
+  --bg-secondary: #141414;
+  --bg-tertiary: #1F1F1F;
+  --bg-quaternary: #2A2A2A;
+  
+  --fg-primary: #FAFAFA;
+  --fg-secondary: #A3A3A3;
+  --fg-tertiary: #737373;
+  --fg-placeholder: #525252;
+  --fg-inverse: #0A0A0A;
+  
+  --border-subtle: #1F1F1F;
+  --border-default: #2A2A2A;
+  --border-strong: #3D3D3D;
+  
+  --interactive-default: #FAFAFA;
+  --interactive-hover: #E5E5E5;
+  --interactive-active: #FFFFFF;
+  --interactive-disabled: #2A2A2A;
+}
+
+/* Light Theme - Vercel inspired */
+[data-theme="light"] {
+  --bg-primary: #FFFFFF;
+  --bg-secondary: #FAFAFA;
+  --bg-tertiary: #F4F4F5;
+  --bg-quaternary: #E4E4E7;
+  
+  --interactive-default: #0070F3;
+  --interactive-hover: #0060D3;
+  --interactive-active: #0050B3;
+}
