@@ -1,8 +1,8 @@
+@import '@ai-assistant/ui/src/styles/themes.css';
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-
-@import '@ai-assistant/ui/src/styles/themes.css';
 
 body {
   margin: 0;

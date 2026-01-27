@@ -7,7 +7,7 @@ interface ProtectedElementProps {
 }
 
 export function ProtectedElement({ 
-  permission, 
+  permission: _permission, 
   children, 
   fallback = null 
 }: ProtectedElementProps) {
