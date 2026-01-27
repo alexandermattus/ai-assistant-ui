@@ -1,6 +1,7 @@
 'use client';
 
 import './globals.css';
+import { AppShell } from '@ai-assistant/ui';
 import { useUIStore } from '@ai-assistant/shared';
 import { useEffect } from 'react';
 import { i18n } from '@ai-assistant/i18n';
@@ -22,7 +23,11 @@ export default function RootLayout({
 
   return (
     <html lang={locale} dir={locale === 'fa' ? 'rtl' : 'ltr'} data-theme={theme}>
-      <body>{children}</body>
+      <body>
+        <AppShell>
+          {children}
+        </AppShell>
+      </body>
     </html>
   );
 }
