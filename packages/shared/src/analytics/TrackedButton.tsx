@@ -1,4 +1,4 @@
-import { ButtonHTMLAttributes, ReactNode } from 'react';
+import React, { ButtonHTMLAttributes, ReactNode } from 'react';
 import { track } from './tracker';
 
 interface TrackedButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
