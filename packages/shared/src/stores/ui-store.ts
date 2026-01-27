@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 
-export type Theme = 'mono' | 'dark' | 'light' | 'color';
+export type Theme = 'mono' | 'dark' | 'light';
 export type Locale = 'fa' | 'en';
 
 interface UIStore {

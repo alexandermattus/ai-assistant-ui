@@ -3,8 +3,6 @@
  * These will be implemented when sidebar functionality is needed
  */
 
-import * as React from 'react';
-
 export const Sidebar = () => {
   return <div>Sidebar placeholder</div>;
 };
