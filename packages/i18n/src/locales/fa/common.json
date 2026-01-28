@@ -1,0 +1,23 @@
+{
+  "appName": "دستیار هوشمند",
+  "navigation": {
+    "chat": "گفتگو",
+    "dashboard": "داشبورد",
+    "files": "فایلها",
+    "modules": "ماژولها",
+    "settings": "تنظیمات",
+    "newChat": "گفتگوی جدید"
+  },
+  "actions": {
+    "send": "ارسال",
+    "save": "ذخیره",
+    "cancel": "انصراف",
+    "delete": "حذف",
+    "edit": "ویرایش"
+  },
+  "auth": {
+    "login": "ورود",
+    "register": "ثبتنام",
+    "logout": "خروج"
+  }
+}
