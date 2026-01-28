@@ -1,80 +1,28 @@
 'use client';
 
-import { 
-  ChatContainer, 
-  EmptyState, 
-  ChatInput,
-  Button,
-} from '@ai-assistant/ui';
-import { useUIStore } from '@ai-assistant/shared';
-import { useState } from 'react';
+import { MessageInput } from '@ai-assistant/ui';
 
-export default function Home() {
-  const { theme, locale, setTheme, setLocale } = useUIStore();
-  const [message, setMessage] = useState('');
-  const [selectedModel, setSelectedModel] = useState('gpt-4o');
-
-  const handleSend = () => {
-    if (message.trim()) {
-      console.log('Sending message:', message, 'with model:', selectedModel);
-      setMessage('');
-    }
+export default function ChatPage() {
+  const handleSend = async (message: string, model: string) => {
+    console.log('Send:', message, 'with', model);
   };
 
   return (
-    <ChatContainer>
-      {/* Empty state - centered in the flex-1 area */}
-      <EmptyState message="Start a conversation with your AI assistant" />
-
-      {/* Theme switcher - temporary for testing */}
-      <div className="absolute top-4 end-4 flex gap-2">
-        <Button
-          variant={theme === 'mono' ? 'default' : 'outline'}
-          size="sm"
-          onClick={() => setTheme('mono')}
-        >
-          Mono
-        </Button>
-        <Button
-          variant={theme === 'dark' ? 'default' : 'outline'}
-          size="sm"
-          onClick={() => setTheme('dark')}
-        >
-          Dark
-        </Button>
-        <Button
-          variant={theme === 'light' ? 'default' : 'outline'}
-          size="sm"
-          onClick={() => setTheme('light')}
-        >
-          Light
-        </Button>
-        <Button
-          variant={locale === 'fa' ? 'default' : 'outline'}
-          size="sm"
-          onClick={() => setLocale('fa')}
-        >
-          فا
-        </Button>
-        <Button
-          variant={locale === 'en' ? 'default' : 'outline'}
-          size="sm"
-          onClick={() => setLocale('en')}
-        >
-          En
-        </Button>
+    <main className="min-h-screen bg-[var(--bg-primary)] flex flex-col items-center justify-center px-4">
+      {/* Logo */}
+      <div className="mb-12 text-center">
+        <div className="w-16 h-16 mx-auto rounded-full bg-[var(--fg-primary)] text-[var(--fg-inverse)] flex items-center justify-center text-2xl">
+          AI
+        </div>
+        <h1 className="mt-4 text-xl font-medium text-[var(--fg-primary)]">
+          AI Assistant
+        </h1>
       </div>
 
-      {/* Chat input - fixed at bottom */}
-      <ChatInput
-        value={message}
-        onChange={setMessage}
-        onSend={handleSend}
-        placeholder="Send a message"
-        model={selectedModel}
-        onModelChange={setSelectedModel}
-        models={['gpt-4o', 'gpt-4', 'gpt-3.5-turbo', 'claude-3-opus']}
-      />
-    </ChatContainer>
+      {/* Input */}
+      <div className="w-full max-w-[680px]">
+        <MessageInput onSend={handleSend} />
+      </div>
+    </main>
   );
 }

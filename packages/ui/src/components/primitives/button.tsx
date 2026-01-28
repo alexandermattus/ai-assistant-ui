@@ -1,12 +1,26 @@
 import * as React from 'react';
 import { cn } from '@ai-assistant/shared';
 
+/**
+ * Button component props
+ */
 export interface ButtonProps
   extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+  /** Visual style variant */
   variant?: 'default' | 'outline' | 'ghost';
+  /** Size variant */
   size?: 'sm' | 'md' | 'lg';
 }
 
+/**
+ * Button component with multiple variants and sizes
+ * 
+ * @example
+ * ```tsx
+ * <Button variant="default" size="md">Click me</Button>
+ * <Button variant="outline">Cancel</Button>
+ * ```
+ */
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   ({ className, variant = 'default', size = 'md', ...props }, ref) => {
     return (

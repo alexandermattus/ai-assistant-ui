@@ -1,11 +1,10 @@
 import { useEffect } from 'react';
-import { Button, Card, CardHeader, CardTitle, CardContent, Input } from '@ai-assistant/ui';
+import { MessageInput } from '@ai-assistant/ui';
 import { useUIStore } from '@ai-assistant/shared';
-import { useTranslation, i18n } from '@ai-assistant/i18n';
+import { i18n } from '@ai-assistant/i18n';
 
 function App() {
-  const { t } = useTranslation();
-  const { theme, locale, setTheme, setLocale } = useUIStore();
+  const { theme, locale } = useUIStore();
 
   useEffect(() => {
     // Initialize theme and locale on mount
@@ -15,82 +14,25 @@ function App() {
     i18n.changeLanguage(locale);
   }, [theme, locale]);
 
+  const handleSend = (message: string, model: string) => {
+    console.log('Send:', message, 'with', model);
+  };
+
   return (
-    <main className="min-h-screen p-8">
-      <div className="max-w-4xl mx-auto space-y-8">
-        <h1 className="text-4xl font-bold text-center">
-          {t('appName')} - Desktop
+    <main className="min-h-screen bg-[var(--bg-primary)] flex flex-col items-center justify-center px-4">
+      {/* Logo */}
+      <div className="mb-12">
+        <div className="w-16 h-16 rounded-full bg-[var(--fg-primary)] text-[var(--fg-inverse)] flex items-center justify-center text-2xl">
+          AI
+        </div>
+        <h1 className="mt-4 text-xl font-medium text-[var(--fg-primary)]">
+          AI Assistant
         </h1>
+      </div>
 
-        <Card>
-          <CardHeader>
-            <CardTitle>{t('navigation.settings')}</CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <div className="space-y-2">
-              <label className="text-sm font-medium">Theme</label>
-              <div className="flex gap-2">
-                <Button
-                  variant={theme === 'mono' ? 'default' : 'outline'}
-                  size="sm"
-                  onClick={() => setTheme('mono')}
-                >
-                  Mono
-                </Button>
-                <Button
-                  variant={theme === 'dark' ? 'default' : 'outline'}
-                  size="sm"
-                  onClick={() => setTheme('dark')}
-                >
-                  Dark
-                </Button>
-                <Button
-                  variant={theme === 'light' ? 'default' : 'outline'}
-                  size="sm"
-                  onClick={() => setTheme('light')}
-                >
-                  Light
-                </Button>
-              </div>
-            </div>
-
-            <div className="space-y-2">
-              <label className="text-sm font-medium">Language</label>
-              <div className="flex gap-2">
-                <Button
-                  variant={locale === 'fa' ? 'default' : 'outline'}
-                  size="sm"
-                  onClick={() => setLocale('fa')}
-                >
-                  فارسی
-                </Button>
-                <Button
-                  variant={locale === 'en' ? 'default' : 'outline'}
-                  size="sm"
-                  onClick={() => setLocale('en')}
-                >
-                  English
-                </Button>
-              </div>
-            </div>
-
-            <div className="space-y-2">
-              <label className="text-sm font-medium">{t('actions.send')}</label>
-              <Input placeholder={t('appName')} />
-            </div>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader>
-            <CardTitle>{t('navigation.chat')}</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <p className="text-[var(--fg-secondary)]">
-              Welcome to the AI Assistant Desktop App! This is a demo of the monorepo setup with Electron.
-            </p>
-          </CardContent>
-        </Card>
+      {/* Input */}
+      <div className="w-full max-w-[680px]">
+        <MessageInput onSend={handleSend} />
       </div>
     </main>
   );

@@ -1,9 +1,21 @@
 import * as React from 'react';
 import { cn } from '@ai-assistant/shared';
 
+/**
+ * Input component props
+ */
 export interface InputProps
   extends React.InputHTMLAttributes<HTMLInputElement> {}
 
+/**
+ * Text input component with consistent styling
+ * 
+ * @example
+ * ```tsx
+ * <Input type="text" placeholder="Enter text..." />
+ * <Input type="email" disabled />
+ * ```
+ */
 const Input = React.forwardRef<HTMLInputElement, InputProps>(
   ({ className, type, ...props }, ref) => {
     return (

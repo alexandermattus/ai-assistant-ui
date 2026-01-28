@@ -1,8 +1,24 @@
 import * as React from 'react';
 import { cn } from '@ai-assistant/shared';
 
+/**
+ * Card component props
+ */
 export interface CardProps extends React.HTMLAttributes<HTMLDivElement> {}
 
+/**
+ * Card container component
+ * 
+ * @example
+ * ```tsx
+ * <Card>
+ *   <CardHeader>
+ *     <CardTitle>Title</CardTitle>
+ *   </CardHeader>
+ *   <CardContent>Content here</CardContent>
+ * </Card>
+ * ```
+ */
 const Card = React.forwardRef<HTMLDivElement, CardProps>(
   ({ className, ...props }, ref) => {
     return (
