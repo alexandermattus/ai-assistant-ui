@@ -1,6 +1,23 @@
 import { TrackingEvent } from './types';
 
 /**
+ * Generate a UUID compatible with both browser and SSR environments
+ */
+function generateUUID(): string {
+  // Use crypto.randomUUID if available (browser)
+  if (typeof crypto !== 'undefined' && crypto.randomUUID) {
+    return crypto.randomUUID();
+  }
+  
+  // Fallback for SSR or older browsers
+  return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, (c) => {
+    const r = (Math.random() * 16) | 0;
+    const v = c === 'x' ? r : (r & 0x3) | 0x8;
+    return v.toString(16);
+  });
+}
+
+/**
  * Analytics tracker class for collecting user interaction events
  */
 class AnalyticsTracker {
@@ -8,7 +25,7 @@ class AnalyticsTracker {
   private sessionId: string;
   
   constructor() {
-    this.sessionId = crypto.randomUUID();
+    this.sessionId = generateUUID();
     this.loadStoredEvents();
   }
   
@@ -24,7 +41,7 @@ class AnalyticsTracker {
     metadata?: Record<string, any>
   ): void {
     const event: TrackingEvent = {
-      id: crypto.randomUUID(),
+      id: generateUUID(),
       component,
       action,
       metadata,

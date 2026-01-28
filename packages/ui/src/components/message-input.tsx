@@ -50,6 +50,15 @@ export function MessageInput({
     }
   };
 
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    // Allow Shift+Enter for multi-line (though input doesn't support it, it's good practice)
+    // Enter alone sends the message
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      handleSend();
+    }
+  };
+
   return (
     <div className={cn(
       'flex items-center gap-3 bg-[var(--bg-tertiary)] rounded-3xl px-4 py-3',
@@ -70,7 +79,7 @@ export function MessageInput({
         type="text"
         value={message}
         onChange={(e) => setMessage(e.target.value)}
-        onKeyDown={(e) => e.key === 'Enter' && handleSend()}
+        onKeyDown={handleKeyDown}
         placeholder={placeholder}
         disabled={disabled}
         className="flex-1 bg-transparent border-none outline-none text-[var(--fg-primary)] placeholder:text-[var(--fg-placeholder)]"

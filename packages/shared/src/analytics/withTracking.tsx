@@ -22,7 +22,7 @@ export function withTracking<P extends object>(
   Component: React.ComponentType<P>,
   trackId: string
 ) {
-  return function TrackedComponent(props: P) {
+  const TrackedComponent = function TrackedComponent(props: P) {
     const trackRef = useRef<HTMLDivElement>(null);
     
     useEffect(() => {
@@ -51,4 +51,9 @@ export function withTracking<P extends object>(
       </div>
     );
   };
+  
+  // Set display name for better debugging in React DevTools
+  TrackedComponent.displayName = `withTracking(${Component.displayName || Component.name || 'Component'})`;
+  
+  return TrackedComponent;
 }
