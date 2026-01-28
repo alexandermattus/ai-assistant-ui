@@ -26,6 +26,17 @@
   --info-fg: #2563EB;
   
   --brand-primary: #072A49;
+  
+  /* Shadow variables */
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+  
+  /* Input-specific variables */
+  --input-bg: var(--bg-primary);
+  --input-border: var(--border-subtle);
+  --input-border-focus: var(--border-default);
+  --input-border-radius: 28px;
 }
 
 /* Dark Theme - Linear inspired */
@@ -49,6 +60,16 @@
   --interactive-hover: #E5E5E5;
   --interactive-active: #FFFFFF;
   --interactive-disabled: #2A2A2A;
+  
+  /* Shadow variables for dark theme */
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 1px 3px 0 rgba(0, 0, 0, 0.6), 0 1px 2px -1px rgba(0, 0, 0, 0.6);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.7), 0 4px 6px -4px rgba(0, 0, 0, 0.7);
+  
+  /* Input-specific variables */
+  --input-bg: var(--bg-secondary);
+  --input-border: var(--border-subtle);
+  --input-border-focus: var(--border-default);
 }
 
 /* Light Theme - Vercel inspired */
@@ -58,7 +79,27 @@
   --bg-tertiary: #F4F4F5;
   --bg-quaternary: #E4E4E7;
   
+  --fg-primary: #1A1A1A;
+  --fg-secondary: #525252;
+  --fg-tertiary: #737373;
+  --fg-placeholder: #A3A3A3;
+  --fg-inverse: #FFFFFF;
+  
+  --border-subtle: #E5E7EB;
+  --border-default: #D1D5DB;
+  --border-strong: #9CA3AF;
+  
   --interactive-default: #0070F3;
   --interactive-hover: #0060D3;
   --interactive-active: #0050B3;
+  
+  /* Shadow variables */
+  --shadow-sm: 0 1px 2px 0 rgba(0, 112, 243, 0.05);
+  --shadow-md: 0 1px 3px 0 rgba(0, 112, 243, 0.1), 0 1px 2px -1px rgba(0, 112, 243, 0.1);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 112, 243, 0.1), 0 4px 6px -4px rgba(0, 112, 243, 0.1);
+  
+  /* Input-specific variables */
+  --input-bg: var(--bg-primary);
+  --input-border: var(--border-subtle);
+  --input-border-focus: var(--border-default);
 }
