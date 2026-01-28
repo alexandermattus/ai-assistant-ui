@@ -30,6 +30,7 @@ export const SendButton = React.forwardRef<HTMLButtonElement, SendButtonProps>(
               size="sm"
               onClick={onClick}
               disabled={disabled}
+              aria-label="Send message"
               className={cn('h-9 w-9 p-0 rounded-full', className)}
             >
               <ArrowUp size={18} />

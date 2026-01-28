@@ -21,6 +21,7 @@ export interface ChatInputProps {
   value?: string;
   onChange?: (value: string) => void;
   onSend?: () => void;
+  onAttach?: () => void;
   placeholder?: string;
   model?: string;
   onModelChange?: (model: string) => void;
@@ -35,6 +36,7 @@ export const ChatInput = React.forwardRef<HTMLDivElement, ChatInputProps>(
       value = '',
       onChange,
       onSend,
+      onAttach,
       placeholder = 'Send a message',
       model = 'gpt-4o',
       onModelChange,
@@ -45,7 +47,7 @@ export const ChatInput = React.forwardRef<HTMLDivElement, ChatInputProps>(
     ref
   ) => {
     const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
-      if (e.key === 'Enter' && !e.shiftKey) {
+      if (e.key === 'Enter') {
         e.preventDefault();
         onSend?.();
       }
@@ -70,7 +72,7 @@ export const ChatInput = React.forwardRef<HTMLDivElement, ChatInputProps>(
           )}
         >
           <AttachButton
-            onClick={() => {}}
+            onClick={onAttach}
             disabled={disabled}
             className="shrink-0"
           />
@@ -82,6 +84,7 @@ export const ChatInput = React.forwardRef<HTMLDivElement, ChatInputProps>(
             onKeyDown={handleKeyDown}
             placeholder={placeholder}
             disabled={disabled}
+            aria-label="Chat message input"
             className={cn(
               'flex-1 bg-transparent border-none outline-none',
               'text-[var(--fg-primary)] placeholder:text-[var(--fg-placeholder)]',

@@ -7,11 +7,9 @@ import {
   Button,
 } from '@ai-assistant/ui';
 import { useUIStore } from '@ai-assistant/shared';
-import { useTranslation } from '@ai-assistant/i18n';
 import { useState } from 'react';
 
 export default function Home() {
-  const { t } = useTranslation();
   const { theme, locale, setTheme, setLocale } = useUIStore();
   const [message, setMessage] = useState('');
   const [selectedModel, setSelectedModel] = useState('gpt-4o');
@@ -72,7 +70,7 @@ export default function Home() {
         value={message}
         onChange={setMessage}
         onSend={handleSend}
-        placeholder={t('actions.send') || 'Send a message'}
+        placeholder="Send a message"
         model={selectedModel}
         onModelChange={setSelectedModel}
         models={['gpt-4o', 'gpt-4', 'gpt-3.5-turbo', 'claude-3-opus']}

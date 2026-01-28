@@ -30,6 +30,7 @@ export const AttachButton = React.forwardRef<HTMLButtonElement, AttachButtonProp
               size="sm"
               onClick={onClick}
               disabled={disabled}
+              aria-label="Attach file"
               className={cn('h-9 w-9 p-0 rounded-full', className)}
             >
               <Plus size={18} />
