@@ -1,4 +1,7 @@
-export interface User {
+/**
+ * User profile information
+ */
+export interface UserProfile {
   id: string;
   name: string;
   email: string;

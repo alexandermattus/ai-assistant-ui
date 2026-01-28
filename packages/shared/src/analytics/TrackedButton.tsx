@@ -1,13 +1,30 @@
-import React, { ButtonHTMLAttributes, ReactNode } from 'react';
-import { track } from './tracker';
+import React from 'react';
+import { analytics } from './tracker';
+import { ComponentTracker } from './types';
 
-interface TrackedButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-  trackId: string;
-  trackAction?: string;
-  trackMetadata?: Record<string, unknown>;
-  children: ReactNode;
+/**
+ * Props for TrackedButton component
+ */
+interface TrackedButtonProps 
+  extends React.ButtonHTMLAttributes<HTMLButtonElement>,
+          ComponentTracker {
+  children: React.ReactNode;
 }
 
+/**
+ * Button component that automatically tracks user interactions
+ * 
+ * @example
+ * ```tsx
+ * <TrackedButton 
+ *   trackId="send-message" 
+ *   trackAction="click"
+ *   trackMetadata={{ conversationId: '123' }}
+ * >
+ *   Send
+ * </TrackedButton>
+ * ```
+ */
 export function TrackedButton({
   trackId,
   trackAction = 'click',
@@ -17,15 +34,13 @@ export function TrackedButton({
   ...props
 }: TrackedButtonProps) {
   const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
-    track({
-      component: trackId,
-      action: trackAction,
-      metadata: trackMetadata,
-      timestamp: Date.now(),
-    });
+    // Track the interaction
+    analytics.track(trackId, trackAction, trackMetadata);
+    
+    // Call original onClick if provided
     onClick?.(e);
   };
-
+  
   return (
     <button onClick={handleClick} {...props}>
       {children}
